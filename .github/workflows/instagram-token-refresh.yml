@@ -1,0 +1,42 @@
+name: Instagram Token Refresh
+
+# Instagramの長期アクセストークンは約60日で失効する（2026-11-09に失効し投稿が止まった）。
+# 月2回延長し、新しいトークンで IG_ACCESS_TOKEN シークレットを上書きする。
+# シークレットの書き換えには SECRETS_PAT（このリポジトリの Secrets: Read and write だけを持つ
+# fine-grained PAT）が必要。失敗するとGitHubから失敗通知メールが届く。
+on:
+  schedule:
+    - cron: "0 0 1,15 * *"  # 毎月1日・15日 09:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh token and update secret
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "::error::シークレット SECRETS_PAT が未設定です"
+            exit 1
+          fi
+          resp=$(curl -sS -G "https://graph.instagram.com/refresh_access_token" \
+            --data-urlencode "grant_type=ig_refresh_token" \
+            --data-urlencode "access_token=${IG_ACCESS_TOKEN}")
+          new_token=$(echo "$resp" | jq -r '.access_token // empty')
+          if [ -z "$new_token" ]; then
+            echo "::error::トークンの延長に失敗しました（失効済みなら手動で再発行が必要）"
+            echo "$resp" | jq -c '.error // .' || true
+            exit 1
+          fi
+          echo "::add-mask::$new_token"
+          expires_in=$(echo "$resp" | jq -r '.expires_in')
+          gh secret set IG_ACCESS_TOKEN --repo "$REPO" --body "$new_token"
+          echo "IG_ACCESS_TOKEN を更新しました。有効期間: 約 $((expires_in / 86400)) 日"
