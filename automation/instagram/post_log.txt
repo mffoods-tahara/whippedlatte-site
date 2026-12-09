@@ -160,3 +160,4 @@
 2026-12-07 16:41:03,808 INFO 投稿成功 (image=AdobeStock_415349206.jpeg, caption#4, media_id=18157160194554559)
 2026-12-08 11:49:18,920 INFO リール投稿成功 (video=reel_20261208_1146.mp4, caption#0, media_id=18123971887959575)
 2026-12-08 16:14:23,898 INFO 投稿成功 (image=AdobeStock_475787253.jpeg, caption#5, media_id=18259037185308536)
+2026-12-09 18:42:33,239 INFO 投稿成功 (image=AdobeStock_486437070.jpeg, caption#0, media_id=17879979246585758)
