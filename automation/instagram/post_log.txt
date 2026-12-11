@@ -163,3 +163,4 @@
 2026-12-09 18:42:33,239 INFO 投稿成功 (image=AdobeStock_486437070.jpeg, caption#0, media_id=17879979246585758)
 2026-12-10 20:35:58,043 INFO 投稿成功 (image=lifestyle_io.jpg, caption#1, media_id=18149478097578477)
 2026-12-11 16:16:40,073 INFO リール投稿成功 (video=reel_20261211_1614.mp4, caption#1, media_id=17991498630107749)
+2026-12-11 21:43:42,227 INFO 投稿成功 (image=lifestyle_gu.jpg, caption#2, media_id=17973236945964983)
