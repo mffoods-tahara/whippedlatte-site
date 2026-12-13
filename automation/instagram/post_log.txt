@@ -165,3 +165,4 @@
 2026-12-11 16:16:40,073 INFO リール投稿成功 (video=reel_20261211_1614.mp4, caption#1, media_id=17991498630107749)
 2026-12-11 21:43:42,227 INFO 投稿成功 (image=lifestyle_gu.jpg, caption#2, media_id=17973236945964983)
 2026-12-12 20:25:57,023 INFO 投稿成功 (image=lifestyle_ka.jpg, caption#3, media_id=17903220162397118)
+2026-12-13 19:43:41,929 INFO 投稿成功 (image=lifestyle_pa.jpg, caption#4, media_id=18092040263299540)
