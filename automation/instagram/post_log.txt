@@ -176,3 +176,4 @@
 2026-12-19 10:28:12,911 INFO 投稿成功 (image=deco_lips.jpeg, caption#4, media_id=18104190878426738)
 2026-12-20 10:36:20,956 INFO 投稿成功 (image=portrait_hat.jpeg, caption#5, media_id=18658082119043980)
 2026-12-21 12:37:35,851 INFO 投稿成功 (image=ad_4915.jpeg, caption#0, media_id=18125326073586039)
+2026-12-22 07:29:02,440 INFO リール投稿成功 (video=reel_20261222_0727.mp4, caption#1, media_id=17920302966560466)
