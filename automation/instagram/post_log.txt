@@ -191,3 +191,4 @@
 2026-12-31 12:53:16,352 INFO 投稿成功 (image=ad_4928.jpeg, caption#4, media_id=17974765044226763)
 2027-01-01 08:01:45,040 INFO リール投稿成功 (video=reel_20270101_0759.mp4, caption#1, media_id=17922722070520689)
 2027-01-01 13:25:48,831 INFO 投稿成功 (image=ad_4929.jpeg, caption#5, media_id=18226496326353265)
+2027-01-02 11:57:49,584 INFO 投稿成功 (image=ad_4930.jpeg, caption#0, media_id=18141944518730788)
